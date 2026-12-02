@@ -393,11 +393,11 @@ const Portfolio: React.FC = () => {
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="opacity-0 intersect:opacity-100 transition duration-1000">
             {/* Status Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-primary/30 bg-primary/5 text-xs font-mono tracking-wider mb-8">
+            {/* <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-primary/30 bg-primary/5 text-xs font-mono tracking-wider mb-8">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
               <span className="text-muted-foreground">System Status:</span>
               <span className="text-primary font-bold">Online</span>
-            </div>
+            </div> */}
 
             {/* Main Heading */}
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight mb-4 text-balance">
