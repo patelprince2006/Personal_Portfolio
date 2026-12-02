@@ -1,6 +1,6 @@
 import React from "react";
 import { HelmetProvider, Helmet } from "react-helmet-async";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "../ui/tooltip";
 
 const PageMeta = ({
   title,

@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Personal Portfolio",
   "scripts": {
-    "dev": "concurrently \"cd server && node index.js\" \"cd client && npm run dev\"",
+    "start": "npm run client",
+    "dev": "npm run client",
     "server": "cd server && node index.js",
     "client": "cd client && npm run dev",
     "build": "cd client && npm run build",

@@ -1,30 +1,43 @@
-import { cn } from '@/lib/utils'
-import { type UseSupabaseUploadReturn } from '@/hooks/use-supabase-upload'
-import { Button } from '@/components/ui/button'
+import { cn } from '../lib/utils'
+import { type UseSupabaseUploadReturn } from '../hooks/use-supabase-upload'
+import { Button } from '../components/ui/button'
 import { CheckCircle, File, Loader2, Upload, X } from 'lucide-react'
-import { createContext, type PropsWithChildren, useCallback, useContext } from 'react'
+import { createContext, JSXElementConstructor, type PropsWithChildren, type ReactElement, ReactNode, ReactPortal, useCallback, useContext } from 'react'
+
+type FormatBytesSize = 'bytes' | 'KB' | 'MB' | 'GB' | 'TB' | 'PB' | 'EB' | 'ZB' | 'YB'
+
+interface DropzoneContextType extends Omit<UseSupabaseUploadReturn, 'getRootProps' | 'getInputProps'> {}
+
+type DropzoneError = DropzoneContextType['errors'][number]
+type DropzoneFile = DropzoneContextType['files'][number]
+
+interface DropzoneProps extends UseSupabaseUploadReturn {
+  className?: string
+}
+
+interface DropzoneContentProps {
+  className?: string
+}
+
+interface DropzoneEmptyStateProps {
+  className?: string
+}
 
 export const formatBytes = (
   bytes: number,
   decimals = 2,
-  size?: 'bytes' | 'KB' | 'MB' | 'GB' | 'TB' | 'PB' | 'EB' | 'ZB' | 'YB'
-) => {
+  size?: FormatBytesSize
+): string => {
   const k = 1000
   const dm = decimals < 0 ? 0 : decimals
-  const sizes = ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
+  const sizes: FormatBytesSize[] = ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
 
   if (bytes === 0 || bytes === undefined) return size !== undefined ? `0 ${size}` : '0 bytes'
   const i = size !== undefined ? sizes.indexOf(size) : Math.floor(Math.log(bytes) / Math.log(k))
   return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i]
 }
 
-type DropzoneContextType = Omit<UseSupabaseUploadReturn, 'getRootProps' | 'getInputProps'>
-
 const DropzoneContext = createContext<DropzoneContextType | undefined>(undefined)
-
-type DropzoneProps = UseSupabaseUploadReturn & {
-  className?: string
-}
 
 const Dropzone = ({
   className,
@@ -32,13 +45,13 @@ const Dropzone = ({
   getRootProps,
   getInputProps,
   ...restProps
-}: PropsWithChildren<DropzoneProps>) => {
-  const isSuccess = restProps.isSuccess
-  const isActive = restProps.isDragActive
-  const isInvalid =
+}: PropsWithChildren<DropzoneProps>): ReactElement => {
+  const isSuccess: boolean = restProps.isSuccess
+  const isActive: boolean = restProps.isDragActive
+  const isInvalid: boolean =
     (restProps.isDragActive && restProps.isDragReject) ||
     (restProps.errors.length > 0 && !restProps.isSuccess) ||
-    restProps.files.some((file) => file.errors.length !== 0)
+    restProps.files.some((file: DropzoneContextType['files'][number]) => file.errors.length !== 0)
 
   return (
     <DropzoneContext.Provider value={{ ...restProps }}>
@@ -59,7 +72,8 @@ const Dropzone = ({
     </DropzoneContext.Provider>
   )
 }
-const DropzoneContent = ({ className }: { className?: string }) => {
+
+const DropzoneContent = ({ className }: DropzoneContentProps): ReactElement => {
   const {
     files,
     setFiles,
@@ -72,11 +86,11 @@ const DropzoneContent = ({ className }: { className?: string }) => {
     isSuccess,
   } = useDropzoneContext()
 
-  const exceedMaxFiles = files.length > maxFiles
+  const exceedMaxFiles: boolean = files.length > maxFiles
 
   const handleRemoveFile = useCallback(
-    (fileName: string) => {
-      setFiles(files.filter((file) => file.name !== fileName))
+    (fileName: string): void => {
+      setFiles(files.filter((file: { name: string }) => file.name !== fileName))
     },
     [files, setFiles]
   )
@@ -94,9 +108,9 @@ const DropzoneContent = ({ className }: { className?: string }) => {
 
   return (
     <div className={cn('flex flex-col', className)}>
-      {files.map((file, idx) => {
-        const fileError = errors.find((e) => e.name === file.name)
-        const isSuccessfullyUploaded = !!successes.find((e) => e === file.name)
+      {files.map((file: { name: string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | Promise<string | number | bigint | boolean | ReactPortal | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | null | undefined> | null | undefined; type: string; preview: string | undefined; errors: any[]; size: number }, idx: any) => {
+        const fileError = errors.find((e: { name: any }) => e.name === file.name)
+        const isSuccessfullyUploaded = !!successes.find((e: any) => e === file.name)
 
         return (
           <div
@@ -105,7 +119,7 @@ const DropzoneContent = ({ className }: { className?: string }) => {
           >
             {file.type.startsWith('image/') ? (
               <div className="h-10 w-10 rounded border overflow-hidden shrink-0 bg-muted flex items-center justify-center">
-                <img src={file.preview} alt={file.name} className="object-cover" />
+                <img src={file.preview} alt={String(file.name)} className="object-cover" />
               </div>
             ) : (
               <div className="h-10 w-10 rounded border bg-muted flex items-center justify-center">
@@ -114,13 +128,13 @@ const DropzoneContent = ({ className }: { className?: string }) => {
             )}
 
             <div className="shrink grow flex flex-col items-start truncate">
-              <p title={file.name} className="text-sm truncate max-w-full">
+              <p title={String(file.name)} className="text-sm truncate max-w-full">
                 {file.name}
               </p>
               {file.errors.length > 0 ? (
                 <p className="text-xs text-destructive">
                   {file.errors
-                    .map((e) =>
+                    .map((e: { message: string }) =>
                       e.message.startsWith('File is larger than')
                         ? `File is larger than ${formatBytes(maxFileSize, 2)} (Size: ${formatBytes(file.size, 2)})`
                         : e.message
@@ -143,7 +157,7 @@ const DropzoneContent = ({ className }: { className?: string }) => {
                 size="icon"
                 variant="link"
                 className="shrink-0 justify-self-end text-muted-foreground hover:text-foreground"
-                onClick={() => handleRemoveFile(file.name)}
+                onClick={() => handleRemoveFile(String(file.name))}
               >
                 <X />
               </Button>
@@ -162,7 +176,7 @@ const DropzoneContent = ({ className }: { className?: string }) => {
           <Button
             variant="outline"
             onClick={onUpload}
-            disabled={files.some((file) => file.errors.length !== 0) || loading}
+            disabled={files.some((file: { errors: string | any[] }) => file.errors.length !== 0) || loading}
           >
             {loading ? (
               <>
@@ -179,7 +193,7 @@ const DropzoneContent = ({ className }: { className?: string }) => {
   )
 }
 
-const DropzoneEmptyState = ({ className }: { className?: string }) => {
+const DropzoneEmptyState = ({ className }: DropzoneEmptyStateProps): ReactElement | null => {
   const { maxFiles, maxFileSize, inputRef, isSuccess } = useDropzoneContext()
 
   if (isSuccess) {
@@ -214,7 +228,7 @@ const DropzoneEmptyState = ({ className }: { className?: string }) => {
   )
 }
 
-const useDropzoneContext = () => {
+const useDropzoneContext = (): DropzoneContextType => {
   const context = useContext(DropzoneContext)
 
   if (!context) {

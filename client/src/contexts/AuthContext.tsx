@@ -1,10 +1,15 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 // @ts-ignore
 import { supabase } from '@/db/supabase';
-import type { User } from '@supabase/supabase-js';
 // @ts-ignore
 import type { Profile } from '@/types/types';
 import { toast } from 'sonner';
+
+type User = {
+  id: string;
+  email?: string | null;
+  [key: string]: unknown;
+};
 
 export async function getProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase

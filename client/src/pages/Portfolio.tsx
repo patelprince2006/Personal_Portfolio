@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import StarfieldBackground from '@/components/StarfieldBackground';
+import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
+import StarfieldBackground from '../components/StarfieldBackground';
+import logoImg from '../../image.png';
 import {
   Mail,
   Phone,
@@ -31,7 +32,6 @@ import {
   PhoneCall,
   ArrowUpRight,
   Zap,
-  Terminal,
   Cpu,
 } from 'lucide-react';
 
@@ -49,22 +49,27 @@ const skills = [
   {
     category: 'Languages',
     icon: <Code className="w-5 h-5" />,
-    items: ['C', 'C++'],
+    items: ['C', 'C++','java','python'],
   },
   {
     category: 'Database',
     icon: <Database className="w-5 h-5" />,
-    items: ['Oracle', 'MySQL', 'MongoDB'],
+    items: ['MySQL', 'MongoDB','plsql'],
   },
   {
     category: 'Operating Systems',
     icon: <Monitor className="w-5 h-5" />,
-    items: ['Windows XP'],
+    items: ['Windows'],
   },
   {
     category: 'Web Designing',
     icon: <Globe className="w-5 h-5" />,
-    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React (Beginner)'],
+    items: ['HTML', 'CSS', 'JavaScript', 'PHP', 'React','node','express'],
+  },
+    {
+    category: 'Technology',
+    icon: <Globe className="w-5 h-5" />,
+    items: ['Git & GitHub','oracle', 'Supabase','Vercel'],
   },
 ];
 
@@ -90,38 +95,48 @@ const education = [
     year: '2024 — 2026',
     institute: 'Chandubhai S. Patel Institute of Technology, Changa',
     board: 'Charotar University',
-    score: '7.7 SGPA (Up to Sem 3)',
+    score: '7.69 CGPA (Up to Sem 4)',
     icon: <GraduationCap className="w-5 h-5" />,
   },
 ];
 
-const projects = [
+interface Project {
+  title: string;
+  technologies: string[];
+  description: string;
+  role?: string;
+  icon: React.ReactNode;
+  link?: string;
+}
+
+const projects: Project[] = [
   {
-    title: 'Blog Management System',
-    semester: 'B.Tech Sem 3',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    title: 'Smart-Ration-Seva',
+    // semester: 'B.Tech Sem 3',
+    technologies: ['React', 'Node.js', 'Express', 'PlSQL'],
     description:
-      'A dynamic web application designed to allow users to create, read, update, and delete blog posts efficiently.',
-    role: 'Designed, Developed and Tested',
+      'Smart Ration Seva is an academic software engineering prototype developed for demonstration and evaluation. All citizen records, Fair Price Shop accounts, monthly quotas, and stock ledger transactions are fictional sample data. The portal is not connected to live government systems, DigiLocker, Aadhaar e-KYC, e-POS, or real SMS gateways.',
+    link: 'https://github.com/joshimanthan123/smart-ration-seva',
     icon: <Layers className="w-6 h-6" />,
   },
   {
-    title: 'Event Management System',
-    semester: 'B.Tech Sem 3',
-    technologies: ['HTML', 'Bootstrap', 'JavaScript', 'PHP', 'MySQL'],
+    title: 'SolveX',
+    // semester: 'B.Tech Sem 3',
+    technologies:  ['React', 'Node.js', 'Express', 'PlSQL','ML Model'],
     description:
-      'A scalable event management platform enabling event creation, participant registration, and schedule tracking. Implemented efficient backend logic and database management, improving data handling and user experience.',
-    role: 'Designed, Developed and Tested',
+      'An end-to-end NLP and Machine Learning system that automatically detects, classifies, prioritizes, and routes customer product complaints. Powered by a 21-class LightGBM model with confidence-based rejection trained on the Amazon Reviews (Electronics) dataset, reaching 92.62% holdout accuracy and 98.52% overall accuracy.',
+    link: 'https://github.com/Shivam-Prajapati-11/SolveX',
     icon: <Calendar className="w-6 h-6" />,
   },
   {
     title: 'TripNexus',
-    semester: 'B.Tech Sem 4',
+    // semester: 'B.Tech Sem 4',
     technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
     description:
       'A full-stack travel booking platform enabling users to search, compare, and book flights, hotels, and travel packages. Implemented complete CRUD functionality for managing bookings, user profiles, and listings. Integrated dynamic UI with responsive design, ensuring seamless user experience across devices.',
-    role: 'Designed, Developed and Tested',
+    link: 'https://tripnexus-1xcr.onrender.com/',
     icon: <Globe className="w-6 h-6" />,
+    
   },
 ];
 
@@ -147,7 +162,7 @@ const achievements = [
   {
     title: 'Develop Generative AI Applications',
     type: 'Workshop',
-    provider: '',
+    provider: 'Be10X',
     icon: <Lightbulb className="w-5 h-5" />,
   },
   {
@@ -307,9 +322,12 @@ const Portfolio: React.FC = () => {
               onClick={() => scrollTo('#home')}
               className="text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors flex items-center gap-2"
             >
-              <Terminal className="w-5 h-5 text-primary" />
-              <span className="text-foreground">PRINCE</span>
-              <span className="text-primary">.DEV</span>
+              <img
+                src={logoImg}
+                alt="Prince logo"
+                className="w-7 h-7 rounded-full object-contain"
+              />
+              <span className="text-foreground">Prince</span>
             </button>
 
             {/* Desktop Nav */}
@@ -690,9 +708,21 @@ const Portfolio: React.FC = () => {
                       <div className="p-3 bg-secondary rounded-xl text-primary shadow-sm group-hover:shadow-[0_0_12px_rgba(6,182,212,0.2)] transition-shadow">
                         {project.icon}
                       </div>
-                      <span className="text-xs font-mono text-primary bg-secondary/60 px-3 py-1 rounded border border-primary/20">
+                      {project.link && (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Visit ${project.title}`}
+                          className="inline-flex items-center gap-1.5 text-xs font-mono text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded border border-primary/30 transition-colors"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {/* <span className="text-xs font-mono text-primary bg-secondary/60 px-3 py-1 rounded border border-primary/20">
                         {project.semester}
-                      </span>
+                      </span> */}
                     </div>
                     <h3 className="text-xl font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
                       {project.title}
@@ -713,7 +743,7 @@ const Portfolio: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-2 text-xs text-muted-foreground pt-3 border-t border-border/30">
                         <Briefcase className="w-3.5 h-3.5" />
-                        <span>{project.role}</span>
+                        <span><button onClick={() => project.link && window.open(project.link, 'https://tripnexus-1xcr.onrender.com/')}>{project.link}</button></span>
                       </div>
                     </div>
                   </CardContent>
@@ -837,8 +867,8 @@ const Portfolio: React.FC = () => {
       <footer className="py-10 px-4 md:px-6 border-t border-border/30 bg-background/50 backdrop-blur-sm relative z-10">
         <div className="max-w-6xl mx-auto text-center">
           <div className="flex items-center justify-center gap-2 mb-3">
-            <Cpu className="w-4 h-4 text-primary" />
-            <span className="text-sm font-bold text-foreground tracking-wide">PRINCE.DEV</span>
+            <span className="w-4 h-4 text-primary"><image href="/image.png"></image></span>
+            <span className="text-sm font-bold text-foreground tracking-wide">PRINCE</span>
           </div>
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} Prince Patel. All rights reserved.

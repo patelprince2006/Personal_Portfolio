@@ -1,6 +1,27 @@
+type FileError = {
+  code: string
+  message: string
+}
+
+type FileRejection = {
+  file: File
+  errors: readonly FileError[]
+}
+
+declare function useDropzone(options?: any): any
+
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { type FileError, type FileRejection, useDropzone } from 'react-dropzone'
-import {type SupabaseClient} from '@supabase/supabase-js'
+type SupabaseClient = {
+  storage: {
+    from: (bucket: string) => {
+      upload: (
+        path: string,
+        file: File,
+        options: { cacheControl: string; upsert: boolean }
+      ) => Promise<{ error: { message: string } | null }>
+    }
+  }
+}
 
 interface FileWithPreview extends File {
   preview?: string
