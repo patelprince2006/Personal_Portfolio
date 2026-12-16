@@ -1,6 +1,6 @@
-import React from "react";
-import { HelmetProvider, Helmet } from "react-helmet-async";
-import { TooltipProvider } from "../ui/tooltip";
+import React from 'react';
+import { HelmetProvider, Helmet } from 'react-helmet-async';
+import { TooltipProvider } from '../ui/tooltip';
 
 const PageMeta = ({
   title,
@@ -12,14 +12,14 @@ const PageMeta = ({
   <Helmet>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
   </Helmet>
 );
 
 export const AppWrapper = ({ children }: { children: React.ReactNode }) => (
   <HelmetProvider>
-    <TooltipProvider>
-      {children}
-    </TooltipProvider>
+    <TooltipProvider>{children}</TooltipProvider>
   </HelmetProvider>
 );
 
